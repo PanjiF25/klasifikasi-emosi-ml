@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Deteksi Emosi - AI Project</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .container { margin-top: 30px; }
+        .video-box { border: 5px solid #333; border-radius: 10px; width: 100%; max-width: 640px; }
+        .result-box { margin-top: 20px; }
+        img { max-width: 100%; height: auto; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container-fluid justify-content-center">
+            <span class="navbar-brand mb-0 h1">🎭 Deteksi Wajah</span>
+        </div>
+    </nav>
+
+    <div class="container text-center">
+        
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <h5>📹 Live Camera Detection</h5>
+                    </div>
+                    <div class="card-body">
+                        <img src="{{ url_for('video_feed') }}" class="video-box" alt="Kamera tidak terdeteksi">
+                        <p class="mt-2 text-muted">Arahkan wajah ke kamera. Deteksi berjalan real-time.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card shadow">
+                    <div class="card-header bg-success text-white">
+                        <h5>🖼️ Upload Image Detection</h5>
+                    </div>
+                    <div class="card-body">
+                        <form action="/upload_image" method="post" enctype="multipart/form-data" class="mb-3">
+                            <input type="file" name="file" class="form-control mb-2" accept="image/*" required>
+                            <button type="submit" class="btn btn-success w-100">Upload & Deteksi</button>
+                        </form>
+
+                        {% if uploaded_image %}
+                        <div class="result-box alert alert-info">
+                            <h6>Hasil Deteksi:</h6>
+                            <img src="{{ uploaded_image }}" alt="Hasil Deteksi">
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="text-center mt-5 mb-3 text-muted">
+        <small>Built with TensorFlow, OpenCV & Flask</small>
+    </footer>
+
+</body>
+</html>
